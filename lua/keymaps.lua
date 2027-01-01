@@ -1,10 +1,6 @@
 -- [[ Basic Keymaps ]]
 --  See `:help vim.keymap.set()`
 
--- Clear highlights on search when pressing <Esc> in normal mode
---  See `:help hlsearch`
-vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
-
 -- Diagnostic keymaps
 vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Open diagnostic [Q]uickfix list' })
 
@@ -30,6 +26,18 @@ vim.keymap.set('n', '<C-h>', '<C-w><C-h>', { desc = 'Move focus to the left wind
 vim.keymap.set('n', '<C-l>', '<C-w><C-l>', { desc = 'Move focus to the right window' })
 vim.keymap.set('n', '<C-j>', '<C-w><C-j>', { desc = 'Move focus to the lower window' })
 vim.keymap.set('n', '<C-k>', '<C-w><C-k>', { desc = 'Move focus to the upper window' })
+
+-- Keep the default CTRL-L behavior on <Esc> because CTRL-L is used for window navigation.
+-- See `:help CTRL-L-default`
+vim.keymap.set(
+  'n',
+  '<Esc>',
+  '<Cmd>nohlsearch'
+    .. '<Bar>diffupdate'
+    .. '<Bar>call nvim_buf_clear_namespace(0, nvim_create_namespace("nvim.multicursor"), 0, -1)'
+    .. '<Bar>normal! <C-L><CR><Esc>',
+  { desc = 'Clear pending command, clear search highlighting, update diffs, remove multicursors, redraw screen' }
+)
 
 -- Keybinds to resize the current window.
 --  Use CTRL+SHIFT+<arrows> to resize (hold to resize continuously)
