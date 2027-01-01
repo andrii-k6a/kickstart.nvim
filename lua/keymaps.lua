@@ -27,8 +27,9 @@ vim.keymap.set('n', '<C-l>', '<C-w><C-l>', { desc = 'Move focus to the right win
 vim.keymap.set('n', '<C-j>', '<C-w><C-j>', { desc = 'Move focus to the lower window' })
 vim.keymap.set('n', '<C-k>', '<C-w><C-k>', { desc = 'Move focus to the upper window' })
 
--- Keep the default CTRL-L behavior on <Esc> because CTRL-L is used for window navigation.
--- See `:help CTRL-L-default`
+-- Clear multicursors (since we are using CTRL-L for window navigation)
+-- and highlights on search when pressing <Esc> in normal mode
+--  See `:help hlsearch` and `:help CTRL-L-default`
 vim.keymap.set(
   'n',
   '<Esc>',
